@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>New England Maids · prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Inter:wght@400;600;700&family=League+Spartan:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="proto-note" role="note">Prototype · nothing is sent</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <a class="logo" href="#/" aria-label="New England Maids, home"><img src="assets/logo.png" alt="New England Maids"></a>
+  <nav class="nav-rail" aria-label="Main">
+    <a href="#services">Services</a>
+    <a href="#results">Before &amp; After</a>
+    <a href="#social">Our Team</a>
+    <a href="#/pedido" data-open-quote>How Quotes Work</a>
+    <a href="#towns">Towns</a>
+  </nav>
+  <div class="header-actions">
+    <a class="call-pill" href="tel:+16174602921"><img src="assets/ic-phone.svg?v=3" alt="" width="16" height="16">(617) 460-2921</a>
+    <button class="free-quote" type="button" data-open-quote>Free Quote</button>
+  </div>
+  <div class="header-mobile">
+    <a class="call-link" href="tel:+16174602921">Call us</a>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav id="mobile-menu" class="mobile-menu" hidden aria-label="Mobile">
+  <a href="#services">Services</a>
+  <a href="#results">Before &amp; After</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#towns">Towns</a>
+  <a href="#social">Watch us work</a>
+  <button class="btn btn--primary btn--block menu-cta" type="button" data-open-quote>Get a free quote</button>
+</nav>
+
+<!-- ================= HOME ================= -->
+<main id="home" class="home">
+
+  <!-- Hero -->
+  <section class="hero" id="hero" style="--o:1">
+    <div class="hero-intro">
+      <span class="chip chip--wide">SOUTH SHORE HOUSE CLEANING • EST. 2011</span>
+      <h1>Real homes. <br class="m-br">Real cleaning. <br class="m-br"><span class="accent">Not staged.<i class="underline"></i></span></h1>
+    </div>
+
+    <!-- desktop quote bar -->
+    <div class="quote-bar" id="quote-bar" role="group" aria-label="Get a quote">
+      <div class="seg" data-seg="town">
+        <button class="seg-btn" type="button" aria-expanded="false" aria-controls="dd-town">
+          <span class="seg-ic"><img src="assets/ic-pin.svg?v=3" alt=""></span>
+          <span class="seg-txt"><b>Where</b><span class="seg-val" data-val="town">Enter town or ZIP</span></span>
+          <img class="seg-chev" src="assets/ic-chev.svg?v=3" alt="">
+        </button>
+        <div class="seg-input-wrap" hidden>
+          <span class="seg-ic"><img src="assets/ic-pin.svg?v=3" alt=""></span>
+          <label class="seg-txt"><b>Where</b><input class="town-input" data-town-input type="text" autocomplete="off" placeholder="Enter town or ZIP" aria-controls="dd-town"></label>
+        </div>
+        <div class="dropdown" id="dd-town" hidden><div class="town-results" data-town-results></div></div>
+      </div>
+      <i class="seg-div"></i>
+      <div class="seg" data-seg="service">
+        <button class="seg-btn" type="button" aria-expanded="false" aria-controls="dd-service">
+          <span class="seg-ic"><img src="assets/ic-service.svg?v=4" alt=""></span>
+          <span class="seg-txt"><b>Service</b><span class="seg-val" data-val="service">Choose a clean</span></span>
+          <img class="seg-chev" src="assets/ic-chev.svg?v=3" alt="">
+        </button>
+        <div class="dropdown" id="dd-service" hidden><div class="option-list" data-options="service"></div></div>
+      </div>
+      <i class="seg-div"></i>
+      <div class="seg" data-seg="freq">
+        <button class="seg-btn" type="button" aria-expanded="false" aria-controls="dd-freq">
+          <span class="seg-ic"><img src="assets/ic-cal.svg?v=3" alt=""></span>
+          <span class="seg-txt"><b>How often</b><span class="seg-val" data-val="freq">Choose frequency</span></span>
+          <img class="seg-chev" src="assets/ic-chev.svg?v=3" alt="">
+        </button>
+        <div class="dropdown" id="dd-freq" hidden><div class="option-list" data-options="freq"></div></div>
+      </div>
+      <button class="bar-cta" type="button" data-go-quote>Get a free quote</button>
+    </div>
+
+    <!-- mobile collapsed search -->
+    <button class="search-pill" type="button" data-open-sheet>
+      <img src="assets/icon-search.svg" alt="" width="22" height="22">
+      <span class="sp-txt"><b>Get a free quote</b><span>Your town, service, how often</span></span>
+      <span class="sp-go"><img src="assets/icon-arrow-right.svg" alt="" width="20" height="20"></span>
+    </button>
+    <p class="hero-call">or call or text <a href="tel:+16174602921">(617) 460-2921</a></p>
+
+    <div class="collage">
+      <img class="glow" src="assets/glow.svg" alt="">
+      <figure class="tile tile--k"><img src="assets/kitchen-3d.jpg" alt=""><figcaption>Kitchen</figcaption></figure>
+      <figure class="tile tile--w"><img src="assets/windows-3d.jpg" alt=""><figcaption>Windows</figcaption></figure>
+      <figure class="team"><img src="assets/team.jpg" alt="A New England Maids cleaner at work in a South Shore kitchen"><span class="real-tag"><img src="assets/dot-real.svg" alt="" width="6" height="6">Our team at work</span></figure>
+      <figure class="tile tile--b"><img src="assets/bathroom-3d.jpg" alt=""><figcaption>Bathroom</figcaption></figure>
+      <figure class="tile tile--f"><img src="assets/floors-3d.jpg" alt=""><figcaption>Floors</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- Trust -->
+  <section class="trust" style="--o:2" aria-label="Facts">
+    <ul class="trust-line">
+      <li><b>5.0 stars</b><span>·</span><span>290 Google reviews</span></li>
+      <li><b>Women-owned</b><span>·</span><span>Family-run since 2011</span></li>
+      <li><b>39 towns</b><span>·</span><span>Quincy to Barnstable</span></li>
+      <li><b>24 hours</b><span>·</span><span>To ask for a re-clean</span></li>
+    </ul>
+    <ul class="trust-tiles">
+      <li><b>5.0</b><span>290 Google reviews</span></li>
+      <li><b>39</b><span>towns we serve</span></li>
+      <li><b>2011</b><span>in business since</span></li>
+      <li><b>24 h</b><span>to ask for a re-clean</span></li>
+    </ul>
+  </section>
+
+  <!-- Services -->
+  <section class="services" id="services" style="--o:3;--om:4">
+    <div class="sv-intro">
+      <span class="chip m-only">SERVICES</span>
+      <h2>Find the right clean</h2>
+      <p class="lead">Not sure which one fits? We’ll help you choose when we see your home.</p>
+      <div class="sv-photo"><img loading="lazy" decoding="async" src="assets/kitchen-crop.jpg" alt="A clean white kitchen in a South Shore home"></div>
+    </div>
+    <div class="sv-list-wrap">
+      <ul class="sv-list" data-service-list></ul>
+      <button class="btn btn--primary d-only" type="button" data-open-quote>Get a free quote</button>
+    </div>
+  </section>
+
+  <!-- Before and after -->
+  <section class="results" id="results" style="--o:4;--om:3">
+    <div class="sec-intro">
+      <span class="chip">BEFORE &amp; AFTER</span>
+      <h2>This is what a deep clean looks like.</h2>
+    </div>
+    <div class="results-grid">
+      <figure class="card bath d-only">
+        <button class="bath-img" type="button" data-proto="Plays the powder room video on the live site." aria-label="Play video: powder room"><img loading="lazy" decoding="async" src="assets/bath.jpg" alt="A powder room after the clean"><img loading="lazy" decoding="async" class="play" src="assets/play-d1.svg" alt=""></button>
+        <figcaption>Powder room, after the clean.</figcaption>
+      </figure>
+      <div class="pairs" aria-label="Before and after photos">
+        <figure class="card pair">
+          <div class="pair-imgs">
+            <div><img loading="lazy" decoding="async" src="assets/oven-before.jpg" alt="Oven door before cleaning" style="--pos:50% 62%"><span class="tag tag--before">Before</span></div>
+            <div><img loading="lazy" decoding="async" src="assets/oven-after.jpg" alt="The same oven door after cleaning" style="--pos:50% 60%"><span class="tag tag--after">After</span></div>
+          </div>
+          <figcaption>The same oven, before and after.</figcaption>
+        </figure>
+        <figure class="card pair">
+          <div class="pair-imgs">
+            <div><img loading="lazy" decoding="async" src="assets/steel-before.jpg" alt="Stainless steel fridge before cleaning" style="--pos:50% 30%"><span class="tag tag--before">Before</span></div>
+            <div><img loading="lazy" decoding="async" src="assets/steel-after.jpg" alt="The same fridge after cleaning" style="--pos:50% 62%"><span class="tag tag--after">After</span></div>
+          </div>
+          <figcaption>Stainless steel fridge, before and after.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service area -->
+  <section class="area" id="towns" style="--o:5;--om:6">
+    <div class="area-head">
+      <div class="sec-intro">
+        <span class="chip chip--semi">SERVICE AREA</span>
+        <h2>Do we clean in your town?</h2>
+        <p class="lead">From Quincy to Barnstable. If your town isn’t here, ask us.</p>
+      </div>
+      <div class="area-cta d-only">
+        <button class="btn btn--primary" type="button" data-open-quote>Get a free quote</button>
+        <p>or call or text <a href="tel:+16174602921">(617) 460-2921</a></p>
+      </div>
+    </div>
+    <div class="area-box">
+      <div class="map-card">
+        <p class="map-title">Southeastern Massachusetts</p>
+        <div class="map">
+          <div class="map-base"><img loading="lazy" decoding="async" src="assets/map-d.svg" alt=""></div>
+          <img loading="lazy" decoding="async" class="map-layer" src="assets/mk-plymouth-d.svg" alt="">
+          <img loading="lazy" decoding="async" class="map-layer" src="assets/mk-southshore-d.svg" alt="">
+          <img loading="lazy" decoding="async" class="map-layer" src="assets/mk-southcoast-d.svg" alt="">
+          <img loading="lazy" decoding="async" class="map-layer" src="assets/mk-cape-d.svg" alt="">
+          <span class="ml ml--muted" style="left:17.81%;top:4.73%">Boston</span>
+          <span class="ml" style="left:16.71%;top:14.36%">Quincy</span>
+          <span class="ml" style="left:46.03%;top:39.58%">Plymouth</span>
+          <span class="ml" style="left:11.1%;top:47.46%">Taunton</span>
+          <span class="ml" style="left:16.58%;top:69.7%">New Bedford</span>
+          <span class="ml" style="left:67.81%;top:63.92%">Barnstable</span>
+          <span class="ml ml--muted" style="left:65.07%;top:43.26%">Cape Cod Bay</span>
+        </div>
+        <p class="map-foot d-only">Each dot marks a town we clean in.</p>
+      </div>
+      <div class="directory">
+        <p class="dir-title">Towns by region</p>
+        <p class="dir-sub">39 towns across 4 service regions</p>
+        <div class="regions" data-regions></div>
+      </div>
+    </div>
+    <div class="area-cta m-only">
+      <button class="btn btn--primary btn--block" type="button" data-open-sheet>Get a free quote</button>
+      <p>or call or text <a href="tel:+16174602921">(617) 460-2921</a></p>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="reviews" id="reviews" style="--o:6;--om:5">
+    <div class="rv-head">
+      <div class="sec-intro">
+        <span class="chip">CUSTOMER REVIEWS</span>
+        <h2>What neighbors say</h2>
+        <p class="lead">Read why customers return for maintenance cleans.</p>
+      </div>
+      <div class="g-card">
+        <span class="g-mark"><img loading="lazy" decoding="async" src="assets/google.svg" alt="" width="22" height="22"></span>
+        <span class="g-stars" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/star.svg" alt=""><img loading="lazy" decoding="async" src="assets/star.svg" alt=""><img loading="lazy" decoding="async" src="assets/star.svg" alt=""><img loading="lazy" decoding="async" src="assets/star.svg" alt=""><img loading="lazy" decoding="async" src="assets/star.svg" alt=""></span>
+        <b>5.0 · 290 Google reviews</b>
+      </div>
+    </div>
+    <div class="rv-cards">
+      <blockquote class="rv"><p>“They arrive on time, efficiently go about their job and leave my home sparkling!”</p><footer><b>Marie Spinney</b><span>Client since 2020</span></footer></blockquote>
+      <blockquote class="rv"><p>“The best deep clean we have ever had, and now we are doing maintenance cleans with them and couldn’t be happier.”</p><footer><b>Kayla Klim</b><span>Client since 2014</span></footer></blockquote>
+      <blockquote class="rv"><p>“They were reliable on a crunchy timeline, on time, friendly and attentive to the smallest details.”</p><footer><b>Joyce Jacobsen</b><span>Client since 2012</span></footer></blockquote>
+    </div>
+    <a class="btn btn--secondary d-only" href="#reviews" data-proto="Opens the Google reviews page on the live site.">Read more on Google</a>
+  </section>
+
+  <!-- Social -->
+  <section class="social" id="social" style="--o:7;--om:7">
+    <div class="social-card">
+      <div class="sec-intro">
+        <span class="chip">BEHIND THE SCENES</span>
+        <h2>Watch us work.</h2>
+        <p class="lead lead--big">We film real cleans on the South Shore and post them as @newenglandmaids. See how we work before you book.</p>
+      </div>
+      <div class="social-links">
+        <a class="btn btn--secondary" href="#social" data-proto="Opens the TikTok profile on the live site.">TikTok</a>
+        <a class="btn btn--secondary" href="#social" data-proto="Opens the Facebook page on the live site.">Facebook</a>
+      </div>
+      <img loading="lazy" decoding="async" class="caddy d-only" src="assets/caddy-3d.jpg" alt="">
+    </div>
+    <div class="videos">
+      <figure class="card video"><button class="v-img" type="button" data-proto="Plays the oven video on the live site." aria-label="Play video: oven door"><img loading="lazy" decoding="async" src="assets/oven-video.jpg" alt="Cleaning an oven door"><img loading="lazy" decoding="async" class="play" src="assets/play-d2.svg" alt=""></button><figcaption>Oven door, 6.2 million views</figcaption></figure>
+      <figure class="card video"><button class="v-img" type="button" data-proto="Plays the vent video on the live site." aria-label="Play video: ceiling vent"><img loading="lazy" decoding="async" src="assets/vent.jpg" alt="Cleaning a ceiling vent"><img loading="lazy" decoding="async" class="play" src="assets/play-d2.svg" alt=""></button><figcaption>Ceiling vent</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer" style="--o:8;--om:8">
+    <div class="f-cols">
+      <img loading="lazy" decoding="async" class="f-logo" src="assets/logo-footer.png" alt="New England Maids">
+      <div class="f-col"><b>Services</b><a href="#services">Home cleaning</a><a href="#services">Deep cleaning</a><a href="#services">Move in or out</a><a href="#services">Vacation rentals</a><a href="#services">Offices</a></div>
+      <div class="f-col"><b>Company</b><a href="#social">Our team</a><a href="#results">Before and after</a><a href="#towns">Towns we serve</a><a href="#/pedido" data-proto="Opens the service agreement on the live site.">Service agreement</a></div>
+      <div class="f-col"><b>Follow the work</b><a href="#social" data-proto="Opens the TikTok profile on the live site.">TikTok</a><a href="#social" data-proto="Opens the Facebook page on the live site.">Facebook</a></div>
+      <div class="f-col f-contact"><b>Contact</b><a href="tel:+16174602921">(617) 460-2921</a><span>29 Samoset Street, Plymouth, MA</span><span>18R Rochester Road, Carver, MA</span></div>
+    </div>
+    <p class="f-copy">© 2026 New England Maids. Women-owned house cleaning since 2011.</p>
+  </footer>
+</main>
+
+<!-- ================= SLIDE TO QUOTE (mobile) ================= -->
+<div class="slide-bar" id="slide-bar" aria-hidden="true">
+  <button class="track" id="slide-track" type="button" aria-label="Get a free quote">
+    <span class="fill"></span>
+    <span class="track-label"><span class="tl-text">Slide to get a free quote</span><img src="assets/hint-arrows.svg" alt="" width="22" height="14"></span>
+    <span class="track-done">Let’s go</span>
+    <span class="knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </button>
+</div>
+
+<!-- ================= SPLASH ================= -->
+<div class="splash" id="splash" hidden>
+  <div class="splash-in">
+    <svg class="sparkle" width="64" height="56" viewBox="0 0 64 56" fill="none" aria-hidden="true"><path d="M22 8c1.6 8.6 5.4 12.4 14 14-8.6 1.6-12.4 5.4-14 14-1.6-8.6-5.4-12.4-14-14 8.6-1.6 12.4-5.4 14-14Z" fill="#fff"/><path d="M48 2c.9 4.8 3 6.9 7.8 7.8C51 10.7 48.9 12.8 48 17.6 47.1 12.8 45 10.7 40.2 9.8 45 8.9 47.1 6.8 48 2Z" fill="#fff" fill-opacity=".8"/><path d="M50 34c.6 3.2 2 4.6 5.2 5.2-3.2.6-4.6 2-5.2 5.2-.6-3.2-2-4.6-5.2-5.2 3.2-.6 4.6-2 5.2-5.2Z" fill="#fff" fill-opacity=".6"/></svg>
+    <p class="splash-h">Let’s find<br>your clean.</p>
+    <p class="splash-p">3 quick questions. Then we call or text you to set up a visit.</p>
+    <div class="splash-bars"><i></i><i></i><i></i></div>
+  </div>
+</div>
+
+<!-- ================= MOBILE QUOTE SHEET ================= -->
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+  <div class="sheet-top">
+    <div class="sheet-title-row"><h2 id="sheet-title">Get a quote</h2><button class="sheet-close" type="button">Close</button></div>
+    <div class="progress" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+  <div class="sheet-body">
+    <div class="q-step" data-step="town">
+      <button class="q-row" type="button"><span class="q-ic"><img src="assets/ic-pin.svg?v=3" alt=""></span><span class="q-label">Where</span><span class="q-val" data-val="town">Add town</span></button>
+      <div class="q-card">
+        <h3>Where is your home?</h3>
+        <input class="town-input town-input--m" data-town-input type="text" autocomplete="off" placeholder="Town or ZIP" aria-label="Town or ZIP">
+        <div class="town-results" data-town-results></div>
+        <p class="q-help">Town not here? <a href="tel:+16174602921">Call or text (617) 460-2921</a></p>
+      </div>
+    </div>
+    <div class="q-step" data-step="service">
+      <button class="q-row" type="button"><span class="q-ic"><img src="assets/ic-service.svg?v=4" alt=""></span><span class="q-label">Service</span><span class="q-val" data-val="service">Choose a clean</span></button>
+      <div class="q-card"><h3>What needs cleaning?</h3><div class="option-list" data-options="service"></div></div>
+    </div>
+    <div class="q-step" data-step="freq">
+      <button class="q-row" type="button"><span class="q-ic"><img src="assets/ic-cal.svg?v=3" alt=""></span><span class="q-label">How often</span><span class="q-val" data-val="freq">Choose frequency</span></button>
+      <div class="q-card"><h3>How often?</h3><div class="option-list" data-options="freq"></div></div>
+    </div>
+  </div>
+  <div class="sheet-foot">
+    <button class="clear-all" type="button">Clear all</button>
+    <button class="btn btn--primary sheet-next" type="button">Next</button>
+  </div>
+</div>
+
+<!-- ================= QUOTE PAGE (Jobber form, simulated) ================= -->
+<main id="quote" class="quote-page" hidden>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="#/"><img src="assets/ic-chev.svg?v=3" alt="" width="14" height="14">Home</a><span aria-current="page">Get a quote</span></nav>
+  <h1>Get a quote</h1>
+  <aside class="sum-card" aria-label="Your quote">
+    <div class="summary">
+      <img src="assets/kitchen-crop.jpg" alt="">
+      <div class="sum-txt"><b data-sum-title>Home cleaning</b><span data-sum-sub>Every week, Plymouth</span></div>
+      <button class="sum-change" type="button" data-change>Change</button>
+    </div>
+    <p class="sum-free"><img src="assets/ic-check.svg?v=2" alt="" width="16" height="16"><span><b>Free to ask.</b> This is a request. You won’t be charged.</span></p>
+    <div class="sum-more">
+      <b>What happens next</b>
+      <ol class="sum-steps">
+        <li><i>1</i><div><b>We call or text you</b><span>To go over the details.</span></div></li>
+        <li><i>2</i><div><b>We see your home</b><span>Most homes get a visit first. Farther away, we do it by phone.</span></div></li>
+        <li><i>3</i><div><b>You get your price</b></div></li>
+      </ol>
+    </div>
+    <div class="sum-more sum-talk">
+      <span class="sum-label">Prefer to talk? Call or text</span>
+      <a href="tel:+16174602921">(617) 460-2921</a>
+    </div>
+  </aside>
+
+  <div class="jobber" id="jobber">
+    <div class="jb-progress">
+      <span class="jb-count">Step <b data-jb-n>1</b> of 4</span>
+      <div class="jb-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <form class="jb-step" data-jb="1" novalidate>
+      <h3>About your home</h3>
+      <fieldset class="jb-radios"><legend>How often?</legend>
+        <label><input type="radio" name="jb-freq" value="Every week" required><span>Every week<small>Lowest per visit</small></span></label>
+        <label><input type="radio" name="jb-freq" value="Every two weeks"><span>Every two weeks</span></label>
+        <label><input type="radio" name="jb-freq" value="Every month"><span>Every month</span></label>
+        <label><input type="radio" name="jb-freq" value="Just once"><span>Just once</span></label>
+      </fieldset>
+      <div class="jb-row jb-row--3"><label class="fld"><span>Bedrooms</span><input name="beds" inputmode="numeric" placeholder="0"></label><label class="fld"><span>Bathrooms</span><input name="baths" inputmode="numeric" placeholder="0"></label><label class="fld"><span>Size <i>(optional)</i></span><input name="size" placeholder="Sq ft"></label></div>
+      <label class="fld fld--area"><span>Anything we should know? <i>(optional)</i></span><textarea name="notes" placeholder="Pets, parking, rooms to skip"></textarea></label>
+    </form>
+
+    <form class="jb-step" data-jb="2" novalidate hidden>
+      <h3>Where is your home?</h3>
+      <label class="fld"><span>Street address</span><input name="street" required autocomplete="address-line1"></label>
+      <label class="fld"><span>Unit, apartment, suite <i>(optional)</i></span><input name="unit" autocomplete="address-line2"></label>
+      <div class="jb-row"><label class="fld"><span>City</span><input name="city" autocomplete="address-level2"></label><label class="fld"><span>State</span><input name="state" value="Massachusetts" autocomplete="address-level1"></label></div>
+      <label class="fld"><span>ZIP code</span><input name="zip" inputmode="numeric" autocomplete="postal-code"></label>
+    </form>
+
+    <form class="jb-step" data-jb="3" novalidate hidden>
+      <h3>How can we reach you?</h3>
+      <div class="jb-row"><label class="fld"><span>First name</span><input name="first" autocomplete="given-name"></label><label class="fld"><span>Last name</span><input name="last" autocomplete="family-name"></label></div>
+      <div class="jb-row jb-row--split"><label class="fld"><span>Phone</span><input name="phone" type="tel" placeholder="(___) ___-____" required autocomplete="tel"></label><label class="fld"><span>Email</span><input name="email" type="email" required autocomplete="email"></label></div>
+      <label class="fld"><span>Referred by a friend? <i>(optional)</i></span><input name="ref" placeholder="Their name"></label>
+      <div class="jb-checks">
+        <label class="jb-check"><input type="checkbox" name="sms"><span>Send me offers by text message.</span></label>
+        <label class="jb-check"><input type="checkbox" name="mkt" checked><span>Send me offers by email.</span></label>
+      </div>
+    </form>
+
+    <div class="jb-step" data-jb="4" hidden>
+      <h3>Check your request</h3>
+      <dl class="jb-review" data-review></dl>
+    </div>
+
+    <div class="jb-step jb-done" data-jb="5" hidden>
+      <span class="jb-done-ic"><img src="assets/ic-check.svg?v=2" alt="" width="24" height="24"></span>
+      <h3>Request sent</h3>
+      <p>Thanks! We’ll call or text you to set up a visit.</p>
+      <p class="jb-sim">Prototype: nothing was sent.</p>
+      <a class="btn btn--primary" href="#/">Back to the site</a>
+    </div>
+
+    <div class="jb-foot">
+      <button class="jb-back" type="button" hidden>Back</button>
+      <button class="jb-next" type="button">Next</button>
+    </div>
+  </div>
+</main>
+
+<script src="app.js"></script>
+<script src="motion.js"></script>
+</body>
+</html>

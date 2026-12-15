@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="67" height="67" viewBox="0 0 67 67" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Assistir video" filter="url(#filter0_d_0_41)">
+<rect x="9.38" y="6.7" width="48.24" height="48.24" rx="24.12" fill="white"/>
+<rect x="9.715" y="7.035" width="47.57" height="47.57" rx="23.785" stroke="#E2ECF3" stroke-width="0.67"/>
+<path id="Polygon" d="M40.87 30.82L29.815 37.7828V23.8572L40.87 30.82Z" fill="#0C72AA"/>
+</g>
+<defs>
+<filter id="filter0_d_0_41" x="0" y="-2.38419e-07" width="67" height="67" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="2.68"/>
+<feGaussianBlur stdDeviation="4.69"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.0431373 0 0 0 0 0.211765 0 0 0 0 0.32549 0 0 0 0.18 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_41"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_41" result="shape"/>
+</filter>
+</defs>
+</svg>

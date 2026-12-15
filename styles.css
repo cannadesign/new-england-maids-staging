@@ -370,7 +370,7 @@ figcaption{font-size:18px;line-height:1.55;padding:13px 20px;min-height:54px;dis
   .hero{background:var(--mist);padding-top:40px;padding-bottom:48px;align-items:stretch}
   .hero-intro{align-items:flex-start;text-align:left;gap:20px}
   .chip--wide{font-size:11px}
-  .hero h1{font-size:48px;line-height:1.12;letter-spacing:-1.2px;color:var(--ink)}
+  .hero h1{font-size:48px;line-height:1.12;letter-spacing:-1.2px}
   .accent{color:inherit}
   .underline{bottom:-9px;height:5px}
   .quote-bar{display:none}
@@ -380,11 +380,12 @@ figcaption{font-size:18px;line-height:1.55;padding:13px 20px;min-height:54px;dis
   .sp-txt b{font:600 17px/22px var(--f-body);color:var(--ink)}
   .sp-txt span{font:400 14px/19px var(--f-body);color:var(--muted)}
   .sp-go{width:48px;height:48px;border-radius:999px;background:var(--blue);display:grid;place-items:center}
-  .hero-call{display:block;margin-top:16px;text-align:center;font:500 14px/20px var(--f-body);color:var(--muted)}
-  .hero-call a{text-decoration:none}
-  .collage{display:block;margin-top:32px}
-  .glow,.tile{display:none}
-  .team{height:224px;border:0;border-radius:14px;box-shadow:none}
+  .hero-intro .chip{display:none}
+  .collage{grid-template-columns:1fr 1fr;grid-template-rows:224px 128px 128px;gap:10px;margin-top:32px}
+  .glow{display:none}
+  .team{grid-area:1/1/2/3;border:0;border-radius:14px;box-shadow:none}
+  .collage .tile{border-radius:14px}
+  .tile--k{grid-area:2/1}.tile--b{grid-area:2/2}.tile--w{grid-area:3/1}.tile--f{grid-area:3/2}
   .real-tag{top:auto;bottom:12px;left:12px}
 
   /* trust */

@@ -729,12 +729,6 @@ figcaption{font-size:18px;line-height:1.55;padding:13px 20px;min-height:54px;dis
 .js-motion [data-r]{opacity:0;translate:0 24px;transition:opacity .7s var(--ease-out) var(--d,0s),translate .8s var(--ease-out) var(--d,0s),rotate .9s var(--ease-out) var(--d,0s)}
 .js-motion [data-r].is-in{opacity:1;translate:0 0;rotate:0deg}
 
-/* before and after: the "after" photo wipes in over a beat */
-.js-motion .pair .pair-imgs>div:last-child img{clip-path:inset(0 100% 0 0);transition:clip-path 1.1s var(--ease-out) .35s}
-.js-motion .pair.is-in .pair-imgs>div:last-child img{clip-path:inset(0)}
-.js-motion .pair .tag--after{opacity:0;translate:0 -6px;transition:opacity .4s ease 1.2s,translate .5s var(--ease-out) 1.2s}
-.js-motion .pair.is-in .tag--after{opacity:1;translate:0 0}
-
 /* service area: the town dots appear one by one, once */
 .js-motion .map.is-dots .map-layer{opacity:0}
 .town-dots{position:absolute;inset:0;pointer-events:none}
@@ -791,6 +785,6 @@ figcaption{font-size:18px;line-height:1.55;padding:13px 20px;min-height:54px;dis
   .js-motion .tile>img,.js-motion .team>img{transition:scale .6s var(--ease-out)}
   .js-motion .tile:hover>img,.js-motion .team:hover>img{scale:1.04}
   .js-motion .rv.is-in:hover{translate:0 -4px;box-shadow:0 14px 30px #0b36531c}
-  .js-motion .v-img>img:first-child,.js-motion .pair-imgs img{transition:scale .6s var(--ease-out),clip-path 1.1s var(--ease-out) .35s}
+  .js-motion .v-img>img:first-child,.js-motion .pair-imgs img{transition:scale .6s var(--ease-out),opacity .6s ease}
   .js-motion .v-img:hover>img:first-child,.js-motion .pair:hover .pair-imgs img{scale:1.04}
 }

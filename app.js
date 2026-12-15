@@ -298,12 +298,12 @@
     splash.style.setProperty("--cy", (r.top + r.height / 2) + "px");
     splash.hidden = false; splash.classList.remove("is-out");
     requestAnimationFrame(() => requestAnimationFrame(() => splash.classList.add("is-in")));
-    // ~0.55s reveal + ~0.6s on screen, then the sheet is already underneath and the splash fades out
+    // ~0.55s reveal + ~2s on screen to read it, then the sheet is already underneath and the splash fades out
     setTimeout(() => {
       sheet.style.transition = "none"; openSheet(0); requestAnimationFrame(() => { sheet.classList.add("is-open"); requestAnimationFrame(() => { sheet.style.transition = ""; }); });
       splash.classList.add("is-out");
       setTimeout(() => { splash.hidden = true; splash.classList.remove("is-in", "is-out"); }, 320);
-    }, 1150);
+    }, 2600);
   }
 
   /* ---------------- mobile menu ---------------- */

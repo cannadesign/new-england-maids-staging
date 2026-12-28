@@ -13,7 +13,7 @@
       if (still || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault(); if (!a.classList.contains("go")) leave();
     });
-    k.addEventListener("pointerdown", e => { if (e.button || still) return; x0 = e.clientX; dragged = false; k.setPointerCapture(e.pointerId); });
+    k.addEventListener("pointerdown", e => { if (e.button || still) return; x0 = e.clientX; dragged = false; k.setPointerCapture(e.pointerId); a.classList.add("held"); });
     k.addEventListener("pointermove", e => {
       if (x0 === null) return;
       const d = Math.max(0, Math.min(end(), e.clientX - x0));
@@ -22,12 +22,12 @@
     });
     const drop = () => {
       if (x0 === null) return;
-      x0 = null; a.classList.remove("drag");
+      x0 = null; a.classList.remove("drag"); setTimeout(() => { if (x0 === null) a.classList.remove("held"); }, 600);
       if (dragged) { x > end() * .6 ? leave() : at(0); setTimeout(() => { dragged = false; }, 50); }
     };
     k.addEventListener("pointerup", drop); k.addEventListener("pointercancel", drop);
     /* coming back with the browser's back button: arrow on the left again */
-    addEventListener("pageshow", () => { a.classList.remove("go"); at(0); });
+    addEventListener("pageshow", () => { a.classList.remove("go", "held"); at(0); });
   });
 
   const b = $(".burger"), menu = $("#menu");
@@ -98,6 +98,24 @@
     document.documentElement.classList.add("js");
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
     $$("[data-r]").forEach(el => { const sib = [...el.parentElement.children].filter(c => c.hasAttribute("data-r")); el.style.setProperty("--d", Math.min(sib.indexOf(el), 4) * .07 + "s"); io.observe(el); });
+
+    /* what keeps moving only moves while it is on screen */
+    const seen = (el, f, o) => el && new IntersectionObserver(es => f(es[es.length - 1].isIntersecting), o).observe(el);
+    $$(".slide").forEach(a => seen(a, v => a.classList.toggle("live", v), { threshold: .9 }));
+
+    /* the five stars light up from left to right, once */
+    const score = $(".score"), stars = score && score.querySelector("span");
+    if (stars) { [...stars.children].forEach((s, i) => s.style.setProperty("--n", i)); seen(stars, v => v && score.classList.add("lit"), { rootMargin: "0px 0px -25% 0px" }); }
+
+    /* chrome card: hold the colors still on the screen while the card scrolls over them */
+    const card = $(".vivid"), glow = card && card.querySelector(".holo i");
+    if (glow) {
+      let on = false, wait = false;
+      const paint = () => { wait = false; glow.style.transform = `translate3d(0,${(-card.getBoundingClientRect().top).toFixed(1)}px,0)`; };
+      const ask = () => { if (on && !wait) { wait = true; requestAnimationFrame(paint); } };
+      addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask);
+      seen(card, v => { on = v; ask(); }, { rootMargin: "20% 0px" });
+    }
   }
 })();
 

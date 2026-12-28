@@ -39,7 +39,13 @@
 (() => {
   const box = document.getElementById("8e558615-c653-4e55-88d5-87c757e6da85-1129203"), wait = document.getElementById("wait");
   const fail = () => { watch.disconnect(); clearTimeout(late); box.hidden = true; wait.hidden = false;
-    wait.innerHTML = '<a href="https://clienthub.getjobber.com/hubs/8e558615-c653-4e55-88d5-87c757e6da85/public/requests/1129203/new">Open the quote form</a>, or call or text <a href="tel:+16174602921">(617) 460-2921</a>.'; };
+    /* Jobber's bot check can refuse the embed, for example in a phone emulator. The form still opens on its own page. */
+    wait.className = "plan-b";
+    wait.innerHTML = '<a class="btn btn--s" href="https://clienthub.getjobber.com/hubs/8e558615-c653-4e55-88d5-87c757e6da85/public/requests/1129203/new">Open the quote form</a><span>Or call or text <a href="tel:+16174602921">(617) 460-2921</a></span>'; };
+  /* Jobber asks for the top on every new step, but its script only handles that in a popup */
+  addEventListener("message", e => {
+    if (e.origin === "https://clienthub.getjobber.com" && e.data === "scrolltop") scrollTo({ top: 0, behavior: "instant" });
+  });
   const watch = new MutationObserver(() => {
     if (box.querySelector(".jobber-flash--error")) return fail();
     const f = box.querySelector("iframe") || document.querySelector(".jobber iframe");

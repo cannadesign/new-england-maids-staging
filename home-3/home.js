@@ -82,6 +82,21 @@
   tabs($(".sv"), $$(".groups button"), "g");
   /* Phone: every question starts closed */
   if (matchMedia("(max-width: 899px)").matches) $$(".faq details").forEach(d => { d.open = false; });
+  /* The answer slides open and shut. Click again halfway and it turns back from where it is. */
+  $$(".faq details").forEach(d => {
+    const w = document.createElement("div"); w.className = "ans"; w.append(d.querySelector("p")); d.append(w);
+    if (still || !w.animate) return;
+    let an = null;
+    d.querySelector("summary").addEventListener("click", e => {
+      e.preventDefault();
+      const from = d.open ? w.offsetHeight : 0, open = !d.open || d.classList.contains("shut");
+      if (an) an.cancel();
+      d.classList.toggle("shut", !open); if (open) d.open = true;
+      const to = open ? w.scrollHeight : 0;
+      an = w.animate([{ height: from + "px", opacity: from ? 1 : 0 }, { height: to + "px", opacity: open ? 1 : 0 }], { duration: open ? 320 : 240, easing: "cubic-bezier(.22,1,.36,1)" });
+      an.onfinish = () => { an = null; if (!open) { d.open = false; d.classList.remove("shut"); } };
+    });
+  });
 
   /* Phone: before and after. Tap to switch, or drag the handle. Stops are the ones drawn in Figma. */
   const duo = $(".duo"), cmp = $(".cmp"), kn = $(".cmp button"), lo = 12.6, hi = 87.4;

@@ -40,12 +40,14 @@
   const pick = (box, bs, key, i) => { box.dataset[key] = i + 1; bs.forEach((o, n) => o.setAttribute("aria-pressed", n === i)); };
   const tabs = (box, bs, key) => bs.forEach((t, i) => t.addEventListener("click", () => pick(box, bs, key, i)));
 
-  /* Phone: the visit plays by itself, 1, 2, 3 and again, only while the plan is on screen.
+  /* The visit plays by itself on the plan, 1, 2, 3 and again, only while the plan is on screen.
+     Wide screens show the walk alone, with shorter rests: no numbers, the three steps stay readable beside it. On the phone:
      Each step: the dot walks, arrives with one soft ring, and rests so the text can be read. The number fills as time passes.
      A tap on a number goes there and rests longer, then it goes on. Reduced motion: nothing plays, a tap just changes the step. */
   const plan = $(".plan"), trail = $(".trail"), here = $(".here"), ring = $(".ring"), walks = $(".walks"), nums = $$(".tabs button"), len = trail.getTotalLength();
   const near = (x, y) => { let b = 0, d = 1e9; for (let l = 0; l <= len; l += 2) { const p = trail.getPointAtLength(l), q = Math.hypot(p.x - x, p.y - y); if (q < d) { d = q; b = l; } } return b; };
-  const stops = [near(250, 340), near(444, 236), near(410, 450)], rest = [2600, 2200, 3200], OUT = 450;
+  const stops = [near(250, 340), near(444, 236), near(410, 450)], OUT = 450;
+  const wide = matchMedia("(min-width: 900px)"), rest = n => (wide.matches ? [900, 900, 2400] : [2600, 2200, 3200])[n];
   let at = 0, cur = 0, from = 0, t = 0, ms = 0, hold = 0, out = 0, raf = 0, last = null;
   const place = l => { at = l; const p = trail.getPointAtLength(l), m = `translate(${p.x} ${p.y})`; here.setAttribute("transform", m); ring.setAttribute("transform", m); trail.style.strokeDasharray = `${l} ${len}`; };
   const go = (n, stay) => {
@@ -57,24 +59,24 @@
     const dt = last === null ? 0 : Math.min(50, now - last); last = now;
     if (out) { /* from 3 back to the door: fade, then start again */
       out = Math.max(0, out - dt); if (out) return;
-      place(0); walks.classList.remove("away"); go(0, rest[0]); return;
+      place(0); walks.classList.remove("away"); go(0, rest(0)); return;
     }
     t += dt;
     if (t < ms || at !== stops[cur]) { const k = Math.min(1, t / ms); place(k < 1 ? from + (stops[cur] - from) * (1 - Math.cos(Math.PI * k)) / 2 : stops[cur]); }
     const r = (t - ms) / 900;
-    ring.style.opacity = r > 0 && r < 1 ? .35 * (1 - r) : 0; if (r > 0 && r < 1) ring.setAttribute("r", 16 + 40 * (1 - (1 - r) ** 3));
+    ring.style.opacity = r > 0 && r < 1 ? .35 * (1 - r) : 0; if (r > 0 && r < 1) ring.setAttribute("r", (16 + 40 * (1 - (1 - r) ** 3)) * (wide.matches ? .65 : 1));
     nums[cur].style.setProperty("--p", Math.min(1, t / (ms + hold)));
     if (t < ms + hold) return;
-    if (cur < 2) go(cur + 1, rest[cur + 1]); else { out = OUT; walks.classList.add("away"); }
+    if (cur < 2) go(cur + 1, rest(cur + 1)); else { out = OUT; walks.classList.add("away"); }
   };
-  place(still ? stops[0] : 0); go(0, rest[0]);
+  place(still ? stops[0] : 0); go(0, rest(0));
   nums.forEach((b, n) => b.addEventListener("click", () => {
     if (out) { out = 0; walks.classList.remove("away"); }
     go(n, 6000); if (still) place(stops[n]);
   }));
   if (!still) new IntersectionObserver(es => {
     cancelAnimationFrame(raf); last = null;
-    if (es[es.length - 1].intersectionRatio >= .5 && nums[0].offsetParent) raf = requestAnimationFrame(tick);
+    if (es[es.length - 1].intersectionRatio >= .5) raf = requestAnimationFrame(tick);
   }, { threshold: [0, .5] }).observe(plan);
 
   tabs($(".sv"), $$(".groups button"), "g");

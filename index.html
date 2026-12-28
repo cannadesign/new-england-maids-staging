@@ -27,10 +27,11 @@
   </nav>
   <div class="header-actions">
     <a class="call-pill" href="tel:+16174602921"><img src="assets/ic-phone.svg?v=3" alt="" width="16" height="16">(617) 460-2921</a>
-    <button class="free-quote" type="button" data-open-quote>Free Quote</button>
+    <button class="free-quote" type="button" data-open-quote>Get a free quote</button>
   </div>
   <div class="header-mobile">
-    <a class="call-link" href="tel:+16174602921">Call us</a>
+    <button class="free-quote" type="button" data-open-quote>Get a free quote</button>
+    <a class="call-link" href="tel:+16174602921" aria-label="Call (617) 460-2921"><img src="assets/ic-phone.svg?v=3" alt="" width="20" height="20"></a>
     <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -52,49 +53,6 @@
       <span class="chip chip--wide">SOUTH SHORE HOUSE CLEANING • EST. 2011</span>
       <h1>Real homes. <br class="m-br">Real cleaning. <br class="m-br"><span class="accent">Not staged.<i class="underline"></i></span></h1>
     </div>
-
-    <!-- desktop quote bar -->
-    <div class="quote-bar" id="quote-bar" role="group" aria-label="Get a quote">
-      <div class="seg" data-seg="town">
-        <button class="seg-btn" type="button" aria-expanded="false" aria-controls="dd-town">
-          <span class="seg-ic"><img src="assets/ic-pin.svg?v=3" alt=""></span>
-          <span class="seg-txt"><b>Where</b><span class="seg-val" data-val="town">Enter town or ZIP</span></span>
-          <img class="seg-chev" src="assets/ic-chev.svg?v=3" alt="">
-        </button>
-        <div class="seg-input-wrap" hidden>
-          <span class="seg-ic"><img src="assets/ic-pin.svg?v=3" alt=""></span>
-          <label class="seg-txt"><b>Where</b><input class="town-input" data-town-input type="text" autocomplete="off" placeholder="Enter town or ZIP" aria-controls="dd-town"></label>
-        </div>
-        <div class="dropdown" id="dd-town" hidden><div class="town-results" data-town-results></div></div>
-      </div>
-      <i class="seg-div"></i>
-      <div class="seg" data-seg="service">
-        <button class="seg-btn" type="button" aria-expanded="false" aria-controls="dd-service">
-          <span class="seg-ic"><img src="assets/ic-service.svg?v=4" alt=""></span>
-          <span class="seg-txt"><b>Service</b><span class="seg-val" data-val="service">Choose a clean</span></span>
-          <img class="seg-chev" src="assets/ic-chev.svg?v=3" alt="">
-        </button>
-        <div class="dropdown" id="dd-service" hidden><div class="option-list" data-options="service"></div></div>
-      </div>
-      <i class="seg-div"></i>
-      <div class="seg" data-seg="freq">
-        <button class="seg-btn" type="button" aria-expanded="false" aria-controls="dd-freq">
-          <span class="seg-ic"><img src="assets/ic-cal.svg?v=3" alt=""></span>
-          <span class="seg-txt"><b>How often</b><span class="seg-val" data-val="freq">Choose frequency</span></span>
-          <img class="seg-chev" src="assets/ic-chev.svg?v=3" alt="">
-        </button>
-        <div class="dropdown" id="dd-freq" hidden><div class="option-list" data-options="freq"></div></div>
-      </div>
-      <button class="bar-cta" type="button" data-go-quote>Get a free quote</button>
-    </div>
-
-    <!-- mobile collapsed search -->
-    <button class="search-pill" type="button" data-open-sheet>
-      <img src="assets/icon-search.svg" alt="" width="22" height="22">
-      <span class="sp-txt"><b>Get a free quote</b><span>Your town, service, how often</span></span>
-      <span class="sp-go"><img src="assets/icon-arrow-right.svg" alt="" width="20" height="20"></span>
-    </button>
-    <p class="hero-call">or call or text <a href="tel:+16174602921">(617) 460-2921</a></p>
 
     <div class="collage">
       <img class="glow" src="assets/glow.svg" alt="">
@@ -324,7 +282,6 @@
     <div class="summary">
       <img src="assets/kitchen-crop.jpg" alt="">
       <div class="sum-txt"><b data-sum-title>Home cleaning</b><span data-sum-sub>Every week, Plymouth</span></div>
-      <button class="sum-change" type="button" data-change>Change</button>
     </div>
     <p class="sum-free"><img src="assets/ic-check.svg?v=2" alt="" width="16" height="16"><span><b>Free to ask.</b> This is a request. You won’t be charged.</span></p>
     <div class="sum-more">
@@ -349,6 +306,7 @@
 
     <form class="jb-step" data-jb="1" novalidate>
       <h3>About your home</h3>
+      <label class="fld fld--select"><span>What do you need?</span><select name="jb-service" required><option value="">Choose a clean</option></select></label>
       <fieldset class="jb-radios"><legend>How often?</legend>
         <label><input type="radio" name="jb-freq" value="Every week" required><span>Every week<small>Lowest per visit</small></span></label>
         <label><input type="radio" name="jb-freq" value="Every two weeks"><span>Every two weeks</span></label>

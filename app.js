@@ -93,91 +93,7 @@
   }
   let onTypeChange = () => {};
 
-  /* ---------------- desktop quote bar ---------------- */
-  const bar = $("#quote-bar");
-  const segs = { town: $('[data-seg="town"]', bar), service: $('[data-seg="service"]', bar), freq: $('[data-seg="freq"]', bar) };
-  const barInput = $("[data-town-input]", segs.town), barResults = $("[data-town-results]", segs.town);
-  let openKey = null;
-  function openSeg(key) {
-    closeSeg();
-    openKey = key;
-    const seg = segs[key];
-    seg.classList.add("is-open");
-    $(".seg-btn", seg).setAttribute("aria-expanded", "true");
-    $(".dropdown", seg).hidden = false;
-    clearHint();
-    if (key === "town") {
-      $(".seg-btn", seg).hidden = true; $(".seg-input-wrap", seg).hidden = false;
-      barInput.value = state.town; renderTowns(barResults, ""); barInput.focus(); barInput.select();
-    } else {
-      const first = $('.opt[aria-selected="true"]', seg) || $(".opt", seg); first && first.focus({ preventScroll: true });
-    }
-    fitDropdown();
-  }
-  /* keep the open dropdown inside the window: cap its height, open upward when there is more room above */
-  function fitDropdown() {
-    if (!openKey) return;
-    const dd = $(".dropdown", segs[openKey]);
-    dd.classList.remove("is-up"); dd.style.removeProperty("--dd-max");
-    const r = segs[openKey].getBoundingClientRect(), gapPx = 12, edge = 16;
-    const below = innerHeight - r.bottom - gapPx - edge, above = r.top - 72 - gapPx - edge;
-    const want = dd.scrollHeight;
-    const up = below < Math.min(want, 280) && above > below;
-    dd.classList.toggle("is-up", up);
-    dd.style.setProperty("--dd-max", Math.max(160, Math.min(want, up ? above : below)) + "px");
-  }
-  addEventListener("resize", fitDropdown);
-  addEventListener("scroll", fitDropdown, { passive: true });
-
-  /* "Get a quote" with fields missing opens the first missing one instead of leaving the page */
-  let hintTimer;
-  function clearHint() { clearTimeout(hintTimer); const h = $(".bar-hint", bar); h && h.remove(); }
-  function barCta() {
-    const missing = ["town", "service", "freq"].find(k => !state[k]);
-    if (!missing) return goQuote();
-    const labels = { town: "your town", service: "a service", freq: "how often" };
-    openSeg(missing);
-    const seg = segs[missing];
-    seg.classList.remove("is-missing"); void seg.offsetWidth; seg.classList.add("is-missing");
-    const h = document.createElement("p"); h.className = "bar-hint"; h.setAttribute("role", "status");
-    h.textContent = "Add " + labels[missing] + " to get your quote.";
-    bar.appendChild(h); hintTimer = setTimeout(clearHint, 2600);
-  }
-  function closeSeg() {
-    if (!openKey) return;
-    const seg = segs[openKey];
-    seg.classList.remove("is-open");
-    $(".seg-btn", seg).setAttribute("aria-expanded", "false");
-    $(".dropdown", seg).hidden = true;
-    if (openKey === "town") { $(".seg-btn", seg).hidden = false; $(".seg-input-wrap", seg).hidden = true; }
-    openKey = null;
-  }
-  function nextAfter(key) {
-    const order = ["town", "service", "freq"];
-    const nxt = order.slice(order.indexOf(key) + 1).find(k => !state[k]);
-    if (nxt) openSeg(nxt);
-    else { closeSeg(); const cta = $(".bar-cta"); cta.classList.remove("is-ready"); void cta.offsetWidth; cta.classList.add("is-ready"); cta.focus({ preventScroll: true }); }
-  }
-  Object.entries(segs).forEach(([key, seg]) => {
-    $(".seg-btn", seg).addEventListener("click", () => openKey === key ? closeSeg() : openSeg(key));
-    const list = $(".option-list", seg);
-    list && list.addEventListener("click", e => { const o = e.target.closest(".opt"); if (!o) return; state[key] = o.dataset.value; renderValues(); nextAfter(key); });
-    list && list.addEventListener("keydown", e => {
-      const opts = $$(".opt", list), i = opts.indexOf(document.activeElement);
-      if (e.key === "ArrowDown") { e.preventDefault(); (opts[i + 1] || opts[0]).focus(); }
-      if (e.key === "ArrowUp") { e.preventDefault(); (opts[i - 1] || opts.at(-1)).focus(); }
-    });
-  });
-  setupTownInput(barInput, barResults, t => { state.town = t; renderValues(); nextAfter("town"); });
-  document.addEventListener("pointerdown", e => { if (openKey && !(e.target.closest && e.target.closest(".quote-bar"))) closeSeg(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") { if (openKey) { const k = openKey; closeSeg(); $(".seg-btn", segs[k]).focus(); } else if (sheetOpen) closeSheet(); } });
-  $(".bar-cta").addEventListener("click", barCta);
-  barInput.addEventListener("input", () => requestAnimationFrame(fitDropdown));
-
-  function startDesktopQuote() {
-    const go = () => openSeg(state.town ? (state.service ? (state.freq ? "town" : "freq") : "service") : "town");
-    if (scrollY > 40) { scrollTo({ top: 0, behavior: reduced.matches ? "auto" : "smooth" }); setTimeout(go, reduced.matches ? 0 : 450); } else go();
-  }
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && sheetOpen) closeSheet(); });
 
   /* ---------------- mobile sheet ---------------- */
   const sheet = $("#sheet");
@@ -234,10 +150,10 @@
   });
 
   /* ---------------- entry points ---------------- */
-  function startQuote() { isMobile() ? openSheet() : startDesktopQuote(); }
+  /* phone: three short questions first. Desktop: straight to the form, which asks the same things. */
+  function startQuote() { isMobile() ? openSheet() : goQuote(); }
   function fromAnywhere(fn) { if (onQuotePage()) { location.hash = "#/"; setTimeout(fn, 60); } else fn(); }
-  $$("[data-open-quote]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); closeMenu(); fromAnywhere(startQuote); }));
-  $$("[data-open-sheet]").forEach(b => b.addEventListener("click", () => openSheet()));
+  $$("[data-open-quote]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); closeMenu(); if (!isMobile()) return goQuote(); fromAnywhere(startQuote); }));
 
   /* ---------------- slide to get a quote ---------------- */
   const slideBar = $("#slide-bar"), track = $("#slide-track"), knob = $(".knob", track);
@@ -283,11 +199,12 @@
   function updateSlideVisibility() {
     const show = slideAllowed && isMobile() && !sheetOpen && !location.hash.startsWith("#/pedido");
     slideBar.classList.toggle("is-shown", show);
+    document.body.classList.toggle("has-slide", show);   // one quote button at a time on the phone
     slideBar.setAttribute("aria-hidden", String(!show));
     track.tabIndex = show ? 0 : -1;
   }
   new IntersectionObserver(([en]) => { slideAllowed = !en.isIntersecting && en.boundingClientRect.top < 0; updateSlideVisibility(); }, { threshold: 0 }).observe($("#hero"));
-  mqMobile.addEventListener("change", () => { closeSeg(); updateSlideVisibility(); });
+  mqMobile.addEventListener("change", () => updateSlideVisibility());
 
   /* ---------------- splash ---------------- */
   const splash = $("#splash");
@@ -346,23 +263,24 @@
   /* ---------------- quote page (Jobber embed, simulated) ---------------- */
   const home = $("#home"), quote = $("#quote");
   let jb = 1;
-  function goQuote() { closeSeg(); location.hash = "#/pedido"; }
+  function goQuote() { location.hash = "#/pedido"; }
   function onQuotePage() { return location.hash.startsWith("#/pedido"); }
   /* Rule: what was chosen in the search (town, service, how often) arrives filled in.
      The form only asks for what is still missing. */
   let prefilledCity = "";
+  const svc = $('[name="jb-service"]', quote);
+  svc.insertAdjacentHTML("beforeend", SERVICES.map(o => `<option>${esc(o.name)}</option>`).join(""));
   function prefillForm() {
+    svc.value = state.service || "";
     if (state.freq) $$('[name="jb-freq"]', quote).forEach(r => { r.checked = r.value === state.freq; });
     const city = $('[name="city"]', quote);
     if (state.town && (!city.value || city.value === prefilledCity)) { city.value = state.town; prefilledCity = state.town; }
   }
   function renderSummary() {
     prefillForm();
-    const t = $(".sum-txt"), has = state.town && state.service;
-    $("[data-sum-title]").textContent = has ? state.service : "Your quote";
-    $("[data-sum-sub]").textContent = has ? [state.freq, state.town].filter(Boolean).join(", ") : "Add town and service";
-    t.classList.toggle("is-empty", !has);
-    $("[data-change]").textContent = has ? "Change" : "Add";
+    $("[data-sum-title]").textContent = state.service || "Your quote";
+    $("[data-sum-sub]").textContent = [state.freq, state.town].filter(Boolean).join(", ") || "Fills in as you answer";
+    $(".sum-txt").classList.toggle("is-empty", !state.service);
   }
   function renderJobber() {
     $$(".jb-step", quote).forEach(s => s.hidden = +s.dataset.jb !== jb);
@@ -380,11 +298,11 @@
     let ok = true;
     $$(".is-invalid", form).forEach(e => e.classList.remove("is-invalid"));
     if (jb === 1 && !$('[name="jb-freq"]:checked', form)) { $(".jb-radios", form).classList.add("is-invalid"); ok = false; }
-    $$("input[required]:not([type=radio])", form).forEach(i => {
+    $$("input[required]:not([type=radio]), select[required]", form).forEach(i => {
       const bad = !i.value.trim() || (i.type === "email" && !/^\S+@\S+\.\S+$/.test(i.value)) || (i.type === "tel" && i.value.replace(/\D/g, "").length < 10);
       if (bad) { i.classList.add("is-invalid"); ok = false; }
     });
-    if (!ok) { const f = $(".is-invalid input, input.is-invalid", form); f && f.focus(); }
+    if (!ok) { const f = $(".is-invalid input, input.is-invalid, select.is-invalid", form); f && f.focus(); }
     return ok;
   }
   function renderReview() {
@@ -399,7 +317,8 @@
   $(".jb-next").addEventListener("click", () => { if (jb >= 5 || (jb < 4 && !validate())) return; jb++; renderJobber(); $("#jobber").scrollIntoView({ behavior: reduced.matches ? "auto" : "smooth", block: "start" }); });
   $$('[name="jb-freq"]', quote).forEach(r => r.addEventListener("change", () => { state.freq = r.value; renderValues(); renderSummary(); }));
   $(".jb-back").addEventListener("click", () => { jb = Math.max(1, jb - 1); renderJobber(); });
-  $("[data-change]").addEventListener("click", () => { location.hash = "#/"; setTimeout(startQuote, 60); });
+  svc.addEventListener("change", () => { svc.classList.remove("is-invalid"); state.service = svc.value; renderValues(); renderSummary(); });
+  $('[name="city"]', quote).addEventListener("change", e => { state.town = prefilledCity = e.target.value.trim(); renderValues(); renderSummary(); });
   // phone mask
   const phone = $('[name="phone"]', quote);
   phone.addEventListener("input", () => { const d = phone.value.replace(/\D/g, "").slice(0, 10); phone.value = d.length > 6 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : d.length > 3 ? `(${d.slice(0, 3)}) ${d.slice(3)}` : d; });
@@ -408,6 +327,7 @@
     const onQuote = onQuotePage();
     const was = home.hidden;
     home.hidden = onQuote; quote.hidden = !onQuote;
+    document.body.classList.toggle("on-quote", onQuote);
     if (onQuote) {
       renderSummary();
       if (jb === 5) { jb = 1; $$("form", quote).forEach(f => f.reset()); }

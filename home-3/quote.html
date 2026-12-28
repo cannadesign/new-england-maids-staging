@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>New England Maids · quote, home draft 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=League+Spartan:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top q-top">
+  <a class="backic m" href="index.html" aria-label="Back to home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+  <a class="logo" href="index.html" aria-label="New England Maids, home"><img src="../assets/logo-footer.png" alt=""></a>
+  <div class="top-act"><a class="call" href="tel:+16174602921" aria-label="Call or text (617) 460-2921"><img src="../assets/ic-phone.svg" alt="" width="18" height="18"><span>(617) 460-2921</span></a></div>
+</header>
+
+<main id="main">
+  <section class="split q">
+    <div class="tx">
+      <a class="back" href="index.html">Back to home</a>
+      <h1>Get a Free Quote</h1>
+      <p class="lead">We come to you. Call or text <a href="tel:+16174602921">(617) 460-2921</a> Monday to Saturday, <span class="nb">8 AM to 5 PM</span>, or send us a message for a free quote.</p>
+    </div>
+    <div class="jobber">
+      <p id="wait" role="status">Loading the form…</p>
+      <div id="8e558615-c653-4e55-88d5-87c757e6da85-1129203"></div>
+    </div>
+  </section>
+</main>
+
+<link rel="stylesheet" href="https://d3ey4dbjkt2f6s.cloudfront.net/assets/external/work_request_embed.css">
+<script>
+(() => {
+  const box = document.getElementById("8e558615-c653-4e55-88d5-87c757e6da85-1129203"), wait = document.getElementById("wait");
+  const fail = () => { watch.disconnect(); clearTimeout(late); box.hidden = true; wait.hidden = false;
+    wait.innerHTML = '<a href="https://clienthub.getjobber.com/hubs/8e558615-c653-4e55-88d5-87c757e6da85/public/requests/1129203/new">Open the quote form</a>, or call or text <a href="tel:+16174602921">(617) 460-2921</a>.'; };
+  const watch = new MutationObserver(() => {
+    if (box.querySelector(".jobber-flash--error")) return fail();
+    const f = box.querySelector("iframe") || document.querySelector(".jobber iframe");
+    if (f) { watch.disconnect(); clearTimeout(late); f.addEventListener("load", () => { wait.hidden = true; }); }
+  });
+  watch.observe(document.querySelector(".jobber"), { childList: true, subtree: true });
+  const late = setTimeout(fail, 12000);
+})();
+</script>
+<script src="https://d3ey4dbjkt2f6s.cloudfront.net/assets/static_link/work_request_embed_snippet.js" clienthub_id="8e558615-c653-4e55-88d5-87c757e6da85-1129203" form_url="https://clienthub.getjobber.com/client_hubs/8e558615-c653-4e55-88d5-87c757e6da85/public/work_request/embedded_work_request_form?form_id=1129203"></script>
+</body>
+</html>

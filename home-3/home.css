@@ -41,7 +41,7 @@ section{padding:var(--y) var(--x)}
 .btn--s{height:48px;padding:0 24px}
 .ar{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff}
 .ar svg{width:22px;stroke:var(--blue);fill:none;stroke-width:2.4;transition:transform .25s var(--ease)}
-.slide{position:relative;isolation:isolate;overflow:hidden;width:272px;padding:0 28px 0 76px;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.slide{position:relative;isolation:isolate;overflow:hidden;width:272px;padding:0 28px 0 76px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y}.slide .ar,.bar .slide{touch-action:none}
 .slide .ar{position:absolute;left:8px;top:8px;transform:translateX(var(--x-k,0px));transition:transform .45s var(--ease);cursor:grab}
 .slide span{opacity:calc(1 - 1.6*var(--p-k,0));transition:opacity .25s}
 .slide::before{content:"";position:absolute;z-index:-1;left:8px;top:8px;width:calc(48px + var(--x-k,0px));height:48px;border-radius:99px;background:#ffffff33;transition:width .45s var(--ease)}.slide.drag::before{transition:none}
@@ -324,3 +324,8 @@ section{padding:var(--y) var(--x)}
 @media (min-width:900px) and (max-height:480px){.top{position:absolute;left:0;right:0;margin:0}html{scroll-padding-top:0}
  .hero .media{height:max(250px,var(--sh) - 116px)}.tile{display:none}.hero .tx{padding:0}.hero h1{font-size:46px}.hero .lead{margin-top:20px;max-width:none;font-size:17px}.hero .btn{margin-top:20px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+@supports (-webkit-touch-callout:none){@media (max-width:899px){
+ html{height:100%;overflow:hidden}
+ body{position:relative;height:100dvh;overflow:hidden auto;scroll-behavior:inherit;scroll-padding:inherit}
+}}

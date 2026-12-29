@@ -5,27 +5,46 @@
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   $$(".slide").forEach(a => {
     const k = a.querySelector(".ar"), end = () => a.clientWidth - k.offsetWidth - 16;
-    let x0 = null, x = 0, dragged = false;
+    const bar = !!a.closest(".bar");
+    let x0 = null, y0 = 0, x = 0, far = 0, dragged = false, own = false;
     const at = v => { x = v; a.style.setProperty("--x-k", v + "px"); a.style.setProperty("--p-k", v / end()); };
-    const leave = () => { a.classList.add("go"); at(end()); setTimeout(() => location.assign(a.href), 460); };
+    const leave = () => { if (a.classList.contains("go")) return; a.classList.add("go"); at(end()); setTimeout(() => location.assign(a.href), still ? 0 : 460); };
     a.addEventListener("click", e => {
       if (dragged) { dragged = false; return e.preventDefault(); }
       if (still || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      e.preventDefault(); if (!a.classList.contains("go")) leave();
+      e.preventDefault(); leave();
     });
-    k.addEventListener("pointerdown", e => { if (e.button || still) return; x0 = e.clientX; dragged = false; k.setPointerCapture(e.pointerId); a.classList.add("held"); });
-    k.addEventListener("pointermove", e => {
-      if (x0 === null) return;
-      const d = Math.max(0, Math.min(end(), e.clientX - x0));
+    const hold = (cx, cy) => { x0 = cx; y0 = cy; far = 0; dragged = false; a.classList.add("held"); };
+    const drag = (cx, cy) => {
+      far = Math.max(far, Math.hypot(cx - x0, cy - y0));
+      const d = Math.max(0, Math.min(end(), cx - x0));
       if (d > 4) { dragged = true; a.classList.add("drag"); }
       if (dragged) at(d);
-    });
+    };
     const drop = () => {
       if (x0 === null) return;
       x0 = null; a.classList.remove("drag"); setTimeout(() => { if (x0 === null) a.classList.remove("held"); }, 600);
-      if (dragged) { x > end() * .6 ? leave() : at(0); setTimeout(() => { dragged = false; }, 50); }
+      if (dragged) { x > end() * .45 ? leave() : at(0); setTimeout(() => { dragged = false; }, 50); }
     };
-    k.addEventListener("pointerup", drop); k.addEventListener("pointercancel", drop);
+    /* Mouse and pen: the arrow is dragged */
+    k.addEventListener("pointerdown", e => { if (e.button || e.pointerType === "touch") return; hold(e.clientX, e.clientY); k.setPointerCapture(e.pointerId); });
+    k.addEventListener("pointermove", e => { if (x0 !== null && e.pointerType !== "touch") drag(e.clientX, e.clientY); });
+    ["pointerup", "pointercancel"].forEach(t => k.addEventListener(t, e => { if (e.pointerType !== "touch") drop(); }));
+    /* Finger: the whole button is dragged. A finger is never straight, so the gesture must not turn into a page scroll:
+       "own" keeps it here, on the fixed phone bar and on every arrow. Text of a button inside the page still lets the page scroll. */
+    a.addEventListener("touchstart", e => { if (e.touches.length > 1) return; own = bar || k.contains(e.target); hold(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+    a.addEventListener("touchmove", e => {
+      if (x0 === null) return;
+      if ((own || dragged) && e.cancelable) e.preventDefault();
+      drag(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: false });
+    a.addEventListener("touchend", e => {
+      /* a tap on the bar counts even while the page is still gliding, when the browser gives no click */
+      const tap = bar && x0 !== null && !dragged && far < 10;
+      if (tap && e.cancelable) e.preventDefault();
+      drop(); if (tap) leave();
+    });
+    a.addEventListener("touchcancel", drop);
     /* coming back with the browser's back button: arrow on the left again */
     addEventListener("pageshow", () => { a.classList.remove("go", "held"); at(0); });
   });
@@ -128,7 +147,7 @@
       let on = false, wait = false;
       const paint = () => { wait = false; glow.style.transform = `translate3d(0,${(-card.getBoundingClientRect().top).toFixed(1)}px,0)`; };
       const ask = () => { if (on && !wait) { wait = true; requestAnimationFrame(paint); } };
-      addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask);
+      addEventListener("scroll", ask, { passive: true, capture: true }); addEventListener("resize", ask);
       seen(card, v => { on = v; ask(); }, { rootMargin: "20% 0px" });
     }
   }
